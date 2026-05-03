@@ -1,0 +1,13 @@
+# Install this file after manually installing the proper torch wheel
+# for your CPU / CUDA environment.
+transformers>=4.45.0
+datasets>=2.21.0
+scikit-learn>=1.4.0
+pandas>=2.2.0
+numpy>=1.26.0
+PyYAML>=6.0.1
+tqdm>=4.66.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+jupyterlab>=4.2.0
+ipykernel>=6.29.0
