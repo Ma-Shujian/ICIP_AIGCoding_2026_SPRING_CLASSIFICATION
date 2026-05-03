@@ -1,0 +1,42 @@
+seed: 42
+
+paths:
+  train_file: data/train.json
+  val_file: data/val.json
+  test_file: data/test.json
+  sample_submission_file: data/submission_samples.csv
+  output_dir: outputs/codebert_metadata
+
+model:
+  backbone_name: microsoft/codebert-base
+  max_length: 512
+  dropout: 0.1
+  gradient_checkpointing: true
+  use_metadata: true
+  freeze_backbone_epochs: 0
+
+train:
+  batch_size: 8
+  eval_batch_size: 16
+  learning_rate: 2.0e-5
+  head_learning_rate: 1.0e-3
+  weight_decay: 0.01
+  epochs: 3
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 2
+  max_grad_norm: 1.0
+  mixed_precision: fp16
+  num_workers: 0
+  early_stopping_patience: 2
+  positive_class_weight: auto
+  label_smoothing: 0.0
+  selection_metric: f1
+
+data:
+  include_status_in_text: false
+  include_timestamp_in_text: false
+  sample_size:
+
+inference:
+  threshold: 0.5
+  submission_path: outputs/codebert_metadata/submission.csv
